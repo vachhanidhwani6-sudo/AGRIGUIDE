@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriGuide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login Page -->
+  <section id="loginSection" class="page">
+    <main class="login-container">
+      <div class="login-card">
+        <div class="logo-center">🌱 AgriGuide</div>
+        <h2>Farmer Login</h2>
+        <form id="loginForm" autocomplete="off">
+          <label for="farmerName">Farmer Name</label>
+          <input type="text" id="farmerName" required autocomplete="off" maxlength="32" />
+          <label for="farmerLocation">Location</label>
+          <input type="text" id="farmerLocation" required autocomplete="off" maxlength="32" />
+          <button type="submit" class="btn-main">Login</button>
+          <div id="loginError" class="error"></div>
+        </form>
+      </div>
+    </main>
+  </section>
+  <!-- Dashboard Page -->
+  <section id="dashboardSection" class="page" style="display:none">
+    <header>
+      <div class="logo">🌱 AgriGuide</div>
+      <nav>
+        <a href="#" class="nav-btn active" data-page="dashboardSection">Dashboard</a>
+        <a href="#" class="nav-btn" data-page="schemesSection">Schemes</a>
+        <a href="#" class="nav-btn" data-page="impactSection">Impact</a>
+        <button id="logoutDashBtn" class="btn-logout">Logout</button>
+      </nav>
+    </header>
+    <main class="dashboard-main">
+      <h1 style="font-size:2.25em;margin-bottom:0.7em;">Welcome, <span id="farmerNameDisplay"></span>!</h1>
+      <div class="location-block">Location: <span id="farmerLocationDisplay"></span></div>
+      <div class="dashboard-grid">
+        <!-- Crop Recommendation -->
+        <section class="card dashboard-card" id="cropRecommendation" style="border-left: 6px solid #41b883;">
+          <h2>🌾 Crop Recommendation</h2>
+          <form id="cropRecForm">
+            <label for="season"><span style="font-weight:700">Season</span></label>
+            <select id="season" required>
+              <option value="Kharif">Kharif</option>
+              <option value="Rabi">Rabi</option>
+              <option value="Zaid">Zaid</option>
+            </select>
+            <label for="soilType"><span style="font-weight:700">Soil Type</span></label>
+            <select id="soilType" required>
+              <option value="Alluvial">Alluvial</option>
+              <option value="Black">Black</option>
+              <option value="Red">Red</option>
+              <option value="Sandy">Sandy</option>
+              <option value="Loamy">Loamy</option>
+            </select>
+            <button type="submit" class="btn-main small" style="margin-top:1.2em;font-size:1.14em;">Get Recommendation</button>
+          </form>
+          <div id="cropOutput" class="output"></div>
+        </section>
+        <!-- Weather -->
+        <section class="card dashboard-card" id="weatherAdvisory" style="border-left: 6px solid #2196f3;">
+          <h2>☀️ Weather Advisory</h2>
+          <div class="weather-stats" style="margin-top:1.7em;">
+            <div><strong style="font-size:1.12em;">Temperature:</strong> <span id="weatherTemp">31°C</span></div>
+            <div><strong style="font-size:1.12em;">Humidity:</strong> <span id="weatherHum">79%</span></div>
+            <div><strong style="font-size:1.12em;">Rainfall:</strong> <span id="weatherRain">34mm</span></div>
+          </div>
+        </section>
+        <!-- Fertilizer & Pesticide Guide -->
+        <section class="card dashboard-card" id="fertGuide" style="border-left: 6px solid #fbc02d;">
+          <h2>🧪 Fertilizer & Pesticide Guide</h2>
+          <label for="cropSelect" style="font-weight:700;">Select Crop</label>
+          <select id="cropSelect">
+            <option value="Wheat">Wheat</option>
+            <option value="Rice">Rice</option>
+            <option value="Sugarcane">Sugarcane</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Maize">Maize</option>
+          </select>
+          <div id="fertPestOutput" class="output"></div>
+        </section>
+        <!-- Market Prices -->
+        <section class="card dashboard-card" id="marketPrice" style="border-left: 6px solid #d44c28;">
+          <h2>📈 Market Prices (₹/quintal)</h2>
+          <table class="market-table">
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="marketTableBody"></tbody>
+          </table>
+        </section>
+      </div>
+      <!-- AI Farm Assistant -->
+      <section id="aiAssistant" class="ai-assistant" style="background:none;box-shadow:none;padding:0;margin:3.6em 0 0 0;">
+        <h2 style="margin-bottom: 1.25em; font-size:1.48em; color:#18a37c">🤖 AI Farm Assistant</h2>
+        <div id="chatBox" class="chat-box no-box"></div>
+        <form id="chatForm" autocomplete="off" style="display:flex;gap:.8em;margin-top:1.3em;">
+          <input type="text" id="chatInput" placeholder="Ask about crops, weather, soil, etc." maxlength="120" required style="flex:1; font-size:1.25em;">
+          <button type="submit" class="btn-main" style="font-size: 1.14em; padding: 13px 27px;">Send</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2025 AgriGuide &nbsp;|&nbsp;  Demo</p>
+    </footer>
+  </section>
+  <!-- Schemes Page -->
+  <section id="schemesSection" class="page" style="display:none">
+    <header>
+      <div class="logo">🌱 AgriGuide</div>
+      <nav>
+        <a href="#" class="nav-btn" data-page="dashboardSection">Dashboard</a>
+        <a href="#" class="nav-btn active" data-page="schemesSection">Schemes</a>
+        <a href="#" class="nav-btn" data-page="impactSection">Impact</a>
+        <button id="logoutSchemesBtn" class="btn-logout">Logout</button>
+      </nav>
+    </header>
+    <main class="schemes-main">
+      <h1>Government Schemes</h1>
+      <div class="schemes-list" id="schemesList"></div>
+    </main>
+    <footer>
+      <p>&copy; 2025 AgriGuide &nbsp;|&nbsp;  Demo</p>
+    </footer>
+  </section>
+  <!-- Impact Page -->
+  <section id="impactSection" class="page" style="display:none">
+    <header>
+      <div class="logo">🌱 AgriGuide</div>
+      <nav>
+        <a href="#" class="nav-btn" data-page="dashboardSection">Dashboard</a>
+        <a href="#" class="nav-btn" data-page="schemesSection">Schemes</a>
+        <a href="#" class="nav-btn active" data-page="impactSection">Impact</a>
+        <button id="logoutImpactBtn" class="btn-logout">Logout</button>
+      </nav>
+    </header>
+    <main class="impact-main">
+      <h1>Impact &amp; Benefits</h1>
+      <div class="impact-cards">
+        <div class="impact-card animate">
+          <div class="impact-icon">🌱</div>
+          <h3>Farmer Empowerment</h3>
+          <p>Access to tools and decision support for maximizing outcomes and bargaining power.</p>
+        </div>
+        <div class="impact-card animate">
+          <div class="impact-icon">🌏</div>
+          <h3>Sustainability</h3>
+          <p>Promotes eco-friendly, resource-efficient practices for a greener future.</p>
+        </div>
+        <div class="impact-card animate">
+          <div class="impact-icon">📈</div>
+          <h3>Increased Yield</h3>
+          <p>Analytics-backed guidance increases productivity and ensures robust harvests.</p>
+        </div>
+        <div class="impact-card animate">
+          <div class="impact-icon">💰</div>
+          <h3>Economic Growth</h3>
+          <p>Higher returns for farmers contribute to local and national development.</p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>&copy; 2025 AgriGuide &nbsp;|&nbsp;  Demo</p>
+    </footer>
+  </section>
+  <script src="main.js"></script>
+</body>
+</html>
